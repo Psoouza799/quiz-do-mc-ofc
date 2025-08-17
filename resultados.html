@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Do Méqui - Resultados</title>
+    <link rel="stylesheet" href="resultados.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-hamburger"></i>
+                    <h1>Quiz Do Méqui</h1>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-secondary" id="backBtn">
+                        <i class="fas fa-arrow-left"></i>
+                        Voltar ao Início
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Page Title -->
+        <div class="page-title">
+            <div class="title-content">
+                <div class="title-icon">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <div class="title-text">
+                    <h2>Relatório de Resultados</h2>
+                    <p>Acompanhe o desempenho e estatísticas dos participantes</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-number" id="totalParticipants">0</div>
+                    <div class="stat-label">Total de Participantes</div>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-percentage"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-number" id="averageScore">0%</div>
+                    <div class="stat-label">Média Geral</div>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-number" id="bestScore">0%</div>
+                    <div class="stat-label">Melhor Pontuação</div>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-number" id="lastAttempt">-</div>
+                    <div class="stat-label">Última Tentativa</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Toolbar -->
+            <div class="toolbar">
+                <div class="toolbar-left">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Buscar por usuário...">
+                    </div>
+                    <div class="filter-group">
+                        <select id="sortSelect" class="filter-select">
+                            <option value="date-desc">Mais Recente</option>
+                            <option value="date-asc">Mais Antigo</option>
+                            <option value="score-desc">Maior Pontuação</option>
+                            <option value="score-asc">Menor Pontuação</option>
+                            <option value="name-asc">Nome A-Z</option>
+                            <option value="name-desc">Nome Z-A</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="toolbar-right">
+                    <button class="btn-success" id="exportBtn">
+                        <i class="fas fa-download"></i>
+                        Exportar CSV
+                    </button>
+                    <button class="btn-warning" id="clearBtn">
+                        <i class="fas fa-trash"></i>
+                        Limpar Dados
+                    </button>
+                </div>
+            </div>
+
+            <!-- Results Table -->
+            <div class="results-container">
+                <div class="table-container">
+                    <table class="results-table">
+                        <thead>
+                            <tr>
+                                <th>Usuário</th>
+                                <th>Pontuação</th>
+                                <th>Percentual</th>
+                                <th>Tempo</th>
+                                <th>Data/Hora</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsTableBody">
+                            <!-- Resultados serão inseridos aqui pelo JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Empty State -->
+                <div class="empty-state" id="emptyState" style="display: none;">
+                    <div class="empty-icon">
+                        <i class="fas fa-inbox"></i>
+                    </div>
+                    <h3>Nenhum resultado encontrado</h3>
+                    <p>Ainda não há participantes ou os dados foram filtrados.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Detail Modal -->
+    <div class="modal" id="detailModal" style="display: none;">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3>
+                    <i class="fas fa-user-circle"></i>
+                    Detalhes do Resultado
+                </h3>
+                <button class="btn-close" id="closeDetailBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Detalhes serão inseridos aqui pelo JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal" id="confirmModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-icon warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <h3 id="confirmTitle">Confirmar Ação</h3>
+                <p id="confirmMessage">Tem certeza que deseja continuar?</p>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-secondary" id="cancelBtn">
+                    <i class="fas fa-times"></i>
+                    Cancelar
+                </button>
+                <button class="btn-danger" id="confirmActionBtn">
+                    <i class="fas fa-check"></i>
+                    Confirmar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="resultados.js"></script>
+</body>
+</html>
+

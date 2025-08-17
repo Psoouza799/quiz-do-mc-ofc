@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Do Méqui - Editar Perguntas</title>
+    <link rel="stylesheet" href="editar-perguntas.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-hamburger"></i>
+                    <h1>Quiz Do Méqui</h1>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-secondary" id="backBtn">
+                        <i class="fas fa-arrow-left"></i>
+                        Voltar ao Início
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Page Title -->
+        <div class="page-title">
+            <div class="title-content">
+                <div class="title-icon">
+                    <i class="fas fa-edit"></i>
+                </div>
+                <div class="title-text">
+                    <h2>Gerenciar Perguntas</h2>
+                    <p>Edite as perguntas e respostas do questionário</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Toolbar -->
+            <div class="toolbar">
+                <div class="toolbar-left">
+                    <span class="question-count">
+                        <i class="fas fa-list"></i>
+                        <span id="questionCount">10</span> perguntas
+                    </span>
+                </div>
+                <div class="toolbar-right">
+                    <button class="btn-success" id="addQuestionBtn">
+                        <i class="fas fa-plus"></i>
+                        Adicionar Pergunta
+                    </button>
+                    <button class="btn-warning" id="resetBtn">
+                        <i class="fas fa-undo"></i>
+                        Restaurar Originais
+                    </button>
+                    <button class="btn-primary" id="saveBtn">
+                        <i class="fas fa-save"></i>
+                        Salvar Alterações
+                    </button>
+                </div>
+            </div>
+
+            <!-- Questions Container -->
+            <div class="questions-container" id="questionsContainer">
+                <!-- Perguntas serão inseridas aqui pelo JavaScript -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-icon success">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3>Alterações Salvas!</h3>
+                <p>As perguntas foram atualizadas com sucesso.</p>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-primary" id="closeModalBtn">
+                    <i class="fas fa-check"></i>
+                    OK
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal" id="confirmModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-icon warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <h3 id="confirmTitle">Confirmar Ação</h3>
+                <p id="confirmMessage">Tem certeza que deseja continuar?</p>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-secondary" id="cancelBtn">
+                    <i class="fas fa-times"></i>
+                    Cancelar
+                </button>
+                <button class="btn-danger" id="confirmBtn">
+                    <i class="fas fa-check"></i>
+                    Confirmar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="editar-perguntas.js"></script>
+</body>
+</html>
+

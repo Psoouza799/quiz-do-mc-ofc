@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Do Méqui - Profissional</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-hamburger"></i>
+                <h1>Quiz Do Méqui</h1>
+            </div>
+            <div class="subtitle">Sistema Profissional de Avaliação</div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Login Section -->
+            <div class="login-section" id="loginSection">
+                <div class="login-card">
+                    <div class="card-header">
+                        <i class="fas fa-user-circle"></i>
+                        <h2>Acesso ao Sistema</h2>
+                        <p>Digite seu nome para continuar</p>
+                    </div>
+                    
+                    <form class="login-form" id="loginForm">
+                        <div class="input-group">
+                            <label for="username">Nome do Usuário</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-user"></i>
+                                <input type="text" id="username" name="username" placeholder="Digite seu nome" required>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-sign-in-alt"></i>
+                            Entrar no Sistema
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Dashboard Section -->
+            <div class="dashboard-section" id="dashboardSection" style="display: none;">
+                <div class="welcome-card">
+                    <div class="welcome-header">
+                        <div class="user-info">
+                            <div class="user-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="user-details">
+                                <h2>Bem-vindo, <span id="currentUser"></span>!</h2>
+                                <p>Escolha uma das opções abaixo para continuar</p>
+                            </div>
+                        </div>
+                        <button class="btn-logout" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Sair
+                        </button>
+                    </div>
+                </div>
+
+                <div class="actions-grid">
+                    <div class="action-card" id="startQuizCard">
+                        <div class="card-icon">
+                            <i class="fas fa-play-circle"></i>
+                        </div>
+                        <h3>Iniciar Quiz</h3>
+                        <p>Responda às perguntas e teste seus conhecimentos sobre o McDonald's</p>
+                        <button class="btn-action" id="startQuizBtn">
+                            <i class="fas fa-arrow-right"></i>
+                            Começar Agora
+                        </button>
+                    </div>
+
+                    <div class="action-card admin-only" id="editQuestionsCard" style="display: none;">
+                        <div class="card-icon">
+                            <i class="fas fa-edit"></i>
+                        </div>
+                        <h3>Editar Perguntas</h3>
+                        <p>Gerencie as perguntas e respostas do questionário</p>
+                        <button class="btn-action" id="editQuestionsBtn">
+                            <i class="fas fa-cog"></i>
+                            Gerenciar
+                        </button>
+                    </div>
+
+                    <div class="action-card admin-only" id="viewResultsCard" style="display: none;">
+                        <div class="card-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <h3>Visualizar Resultados</h3>
+                        <p>Acompanhe o desempenho e estatísticas dos participantes</p>
+                        <button class="btn-action" id="viewResultsBtn">
+                            <i class="fas fa-analytics"></i>
+                            Ver Relatórios
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2025 Quiz Do Méqui - Sistema Profissional de Avaliação</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

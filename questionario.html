@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Do Méqui - Questionário</title>
+    <link rel="stylesheet" href="questionario.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-hamburger"></i>
+                    <h1>Quiz Do Méqui</h1>
+                </div>
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <span class="username" id="currentUser">Usuário</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Progress Section -->
+        <div class="progress-section">
+            <div class="progress-info">
+                <span class="progress-text">Progresso do Quiz</span>
+                <span class="progress-counter">
+                    <span id="currentQuestion">0</span> de <span id="totalQuestions">10</span>
+                </span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <!-- Quiz Section -->
+        <main class="quiz-section">
+            <div class="quiz-container" id="quizContainer">
+                <!-- Questões serão inseridas aqui pelo JavaScript -->
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="navigation-buttons">
+                <button class="btn-secondary" id="prevBtn" style="display: none;">
+                    <i class="fas fa-arrow-left"></i>
+                    Anterior
+                </button>
+                <button class="btn-primary" id="nextBtn">
+                    Próxima
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+                <button class="btn-success" id="finishBtn" style="display: none;">
+                    <i class="fas fa-check-circle"></i>
+                    Finalizar Quiz
+                </button>
+            </div>
+        </main>
+
+        <!-- Results Section -->
+        <div class="results-section" id="resultsSection" style="display: none;">
+            <div class="results-card">
+                <div class="results-header">
+                    <div class="trophy-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h2>Parabéns!</h2>
+                    <p>Você concluiu o Quiz Do Méqui</p>
+                </div>
+                
+                <div class="score-display">
+                    <div class="score-circle">
+                        <div class="score-number" id="scoreNumber">0</div>
+                        <div class="score-total">/ 10</div>
+                    </div>
+                    <div class="score-percentage" id="scorePercentage">0%</div>
+                </div>
+                
+                <div class="score-details">
+                    <div class="detail-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Respostas Corretas: <strong id="correctAnswers">0</strong></span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-times-circle"></i>
+                        <span>Respostas Incorretas: <strong id="incorrectAnswers">0</strong></span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Tempo Total: <strong id="totalTime">0:00</strong></span>
+                    </div>
+                </div>
+
+                <div class="results-actions">
+                    <button class="btn-primary" id="reviewBtn">
+                        <i class="fas fa-eye"></i>
+                        Revisar Respostas
+                    </button>
+                    <button class="btn-secondary" id="retakeBtn">
+                        <i class="fas fa-redo"></i>
+                        Refazer Quiz
+                    </button>
+                    <button class="btn-outline" id="homeBtn">
+                        <i class="fas fa-home"></i>
+                        Voltar ao Início
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Review Section -->
+        <div class="review-section" id="reviewSection" style="display: none;">
+            <div class="review-header">
+                <h2>
+                    <i class="fas fa-clipboard-list"></i>
+                    Revisão das Respostas
+                </h2>
+                <button class="btn-close" id="closeReviewBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="review-content" id="reviewContent">
+                <!-- Revisão será inserida aqui pelo JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <script src="questionario.js"></script>
+</body>
+</html>
+
